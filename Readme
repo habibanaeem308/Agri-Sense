@@ -1,17 +1,36 @@
-# AgriSense - Smart Farm Management System
-It is a C++ console-based application designed to manage basic farm operations like monitoring field health, handling emergency alerts, scheduling irrigation, checking crop diseases, and finding water supply routes.
-The main goal of this project was to implement core data structures completely from scratch in C++
+# AgriSense – Smart Farm Management System
 
-- **Binary Search Tree (BST):** Stores all farm field records sorted by Field ID. Supports adding, searching, updating, and deleting fields, along with tracking the search path and number of comparisons.
-- **AVL Tree:** Stores the exact same field records in a self-balancing tree (using LL, RR, LR, RL rotations) so we can compare its height and search efficiency directly against the normal BST.
-- **Max Heap:** Manages farm alerts based on priority so that the most critical issues (like extreme heat or very low soil moisture) are handled first.
-- **Circular Queue:** Schedules irrigation requests on a first-come, first-served basis using a fixed-size array with wrap-around indexing.
-- **Hash Table:** Provides quick crop disease lookup based on symptoms (e.g., yellowing, wilting) using separate chaining to handle collisions.
-- **Graph & BFS:** Models the water pipeline network connecting the Main Reservoir (ID `0`) to different fields. Uses Breadth-First Search to find the shortest path for water delivery, even if a pipe gets blocked.
+AgriSense is a C++ based Data Structures semester project developed by **Group 7**.
 
-## How It Works
+The project uses different Data Structures to manage farm-related tasks like field records, irrigation, alerts, crop diseases, and water routes.
 
-The program automatically checks field conditions based on sensor values:
-- **Critical Health:** Moisture below 15% or temperature above 40°C.
-- **Warning Health:** Moisture below 25%, temperature above 35°C, or humidity above 85%.
-- **Irrigation Time:** Automatically calculates watering duration (12 to 30 minutes) depending on how dry the soil is.
+## Data Structures Used
+
+- **BST:** Stores and manages field records.
+- **AVL Tree:** Keeps the same field data balanced for faster searching.
+- **Max Heap:** Handles high-priority farm alerts.
+- **Circular Queue:** Manages irrigation requests in FIFO order.
+- **Hash Table:** Searches crop diseases using symptoms.
+- **Graph & BFS:** Finds the shortest water route from the reservoir to fields.
+
+## Main Features
+
+- Add, search, update, and delete fields
+- BST vs AVL comparison
+- Crop recommendation
+- Disease diagnosis
+- Fertilizer guidance
+- Smart irrigation
+- Weather-based guidance
+- Yield estimation
+- Priority alerts
+- Water route finding using BFS
+
+## Project Focus
+
+The main focus of this project is to understand and implement:
+
+**BST, AVL Tree, Max Heap, Circular Queue, Hash Table, and Graph/BFS**
+
+
+

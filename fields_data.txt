@@ -1,0 +1,32 @@
+15
+101 NorthField Wheat Loam 5.0 12 31 55 2
+102 EastField Rice Clay 4.5 48 29 78 18
+103 SouthField Cotton Loam 6.0 22 37 48 0
+104 WestField Maize SandyLoam 5.5 33 34 62 4
+105 CanalField Wheat Loam 7.0 18 36 50 1
+106 OrchardField Maize SiltLoam 3.5 28 33 58 6
+107 RiverField Rice Clay 6.5 52 30 82 22
+108 HillField Cotton Sandy 4.0 9 41 35 0
+109 GreenField Wheat Loam 8.0 31 27 60 7
+110 DeltaField Rice Clay 5.8 44 32 88 15
+111 CentralField Maize Loam 6.2 24 35 65 3
+112 SunriseField Cotton SandyLoam 4.7 27 39 44 1
+113 ValleyField Wheat SiltLoam 7.5 38 26 57 10
+114 GardenField Maize Loam 3.8 21 34 72 2
+115 BorderField Cotton Sandy 5.1 16 42 38 0
+15
+0 101
+101 102
+101 103
+102 104
+102 105
+103 106
+103 107
+104 108
+105 109
+106 110
+107 111
+108 112
+109 113
+110 114
+111 115

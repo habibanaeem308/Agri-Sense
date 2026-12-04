@@ -2,17 +2,14 @@
 #include <cstring>
 using namespace std;
 
-// ===========================================================
-// MAX HEAP + CIRCULAR QUEUE + HASH TABLE
-// ============================================================
 
+// MAX HEAP + CIRCULAR QUEUE + HASH TABLE
 const int MAX_ALERTS = 40;
 const int MAX_QUEUE = 40;
 const int HASH_SIZE = 10;
 
-// ------------------------------------------------------------
 // ALERT RECORD
-// ------------------------------------------------------------
+
 class Alert
 {
 public:
@@ -28,9 +25,7 @@ public:
     }
 };
 
-// ------------------------------------------------------------
-// IRRIGATION REQUEST RECORD
-// ------------------------------------------------------------
+
 class IrrigationRequest
 {
 public:
@@ -46,10 +41,10 @@ public:
     }
 };
 
-// ============================================================
+
 // 1. MAX HEAP - PRIORITY FARM ALERTS
 // Higher priority number comes first
-// ============================================================
+
 
 class MaxHeap
 {

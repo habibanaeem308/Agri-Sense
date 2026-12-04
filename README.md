@@ -1,4 +1,4 @@
-# AgriSense – Smart Farm Management System
+# AgriSense - Smart Farm Management System
 
 AgriSense is a C++ based Data Structures semester project.
 
@@ -82,4 +82,4 @@ The C++ implementation remains the core of the project and contains all major Da
 - [@habibanaeem308](https://github.com/habibanaeem308)
 
 
-**Data Structures Lab – Semester Project**  
+**Data Structures Lab - Semester Project**  

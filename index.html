@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSense - Smart Farm Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <h1>AgriSense</h1>
+          <p>Smart Farm Management System</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="fields"><span>▦</span> Field Management</button>
+        <button class="nav-item" data-page="trees"><span>⑂</span> Field Search</button>
+        <button class="nav-item" data-page="disease"><span>#</span> Disease Check</button>
+        <button class="nav-item" data-page="alerts"><span>▲</span> Alerts</button>
+        <button class="nav-item" data-page="irrigation"><span>≡</span> Irrigation</button>
+        <button class="nav-item" data-page="network"><span>⌘</span> Water Routes</button>
+        <button class="nav-item" data-page="advisory"><span>✦</span> Advisory</button>
+        <button class="nav-item" data-page="integrated"><span>↻</span> Full Analysis</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Overview of the smart farming system and where each feature is used.</p>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">SMART FARM MANAGEMENT</span>
+            <h3>Monitor fields. Prioritize risks. Route water intelligently.</h3>
+            <p>AgriSense connects BST, AVL Tree, Max Heap, Circular Queue, Hash Table and Graph + BFS in one farming workflow.</p>
+            <button class="primary-btn" data-jump="integrated">Run Full Analysis</button>
+          </div>
+          <div class="hero-visual">
+            <div class="farm-grid">
+              <div class="plot p1">Wheat</div>
+              <div class="plot p2">Rice</div>
+              <div class="plot p3">Cotton</div>
+              <div class="reservoir">Reservoir</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon green">▦</div>
+            <div><span>Field Records</span><strong id="fieldCount">15</strong><small>Stored in BST + AVL</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon amber">⑂</div>
+            <div><span>BST Height</span><strong>15</strong><small>Ascending IDs create skew</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">△</div>
+            <div><span>AVL Height</span><strong>4</strong><small>Balanced with rotations</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon red">▲</div>
+            <div><span>Active Alerts</span><strong id="alertCount">3</strong><small>Max Heap priority order</small></div>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h4>Data Structures Map</h4>
+                <p>How each structure supports the farm system</p>
+              </div>
+            </div>
+            <div class="ds-list">
+              <div class="ds-row"><span class="ds-chip">BST</span><div><strong>Field Records</strong><p>Insert, search, update, delete by Field ID</p></div><b>O(h)</b></div>
+              <div class="ds-row"><span class="ds-chip">AVL</span><div><strong>Balanced Field Index</strong><p>Fast search with automatic rotations</p></div><b>O(log n)</b></div>
+              <div class="ds-row"><span class="ds-chip">HEAP</span><div><strong>Alerts</strong><p>Critical farm issue stays on top</p></div><b>O(log n)</b></div>
+              <div class="ds-row"><span class="ds-chip">QUEUE</span><div><strong>Irrigation Scheduling</strong><p>FIFO requests with circular wrap-around</p></div><b>O(1)</b></div>
+              <div class="ds-row"><span class="ds-chip">HASH</span><div><strong>Disease Lookup</strong><p>Symptom-to-disease quick search</p></div><b>Avg O(1)</b></div>
+              <div class="ds-row"><span class="ds-chip">GRAPH</span><div><strong>Water Routing</strong><p>BFS finds shortest-hop reservoir route</p></div><b>O(V+E)</b></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h4>Field Health Snapshot</h4>
+                <p>Based on project thresholds</p>
+              </div>
+            </div>
+            <div class="health-donut-wrap">
+              <div class="donut"><div><strong>15</strong><span>Fields</span></div></div>
+              <div class="legend">
+                <div><span class="dot healthy"></span>Healthy <b>7</b></div>
+                <div><span class="dot warning"></span>Warning <b>5</b></div>
+                <div><span class="dot critical"></span>Critical <b>3</b></div>
+              </div>
+            </div>
+            <div class="quick-risk">
+              <div><span>Highest Risk</span><strong>Field 108 · HillField</strong></div>
+              <span class="risk-pill">Moisture 9%</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="fields">
+        <div class="page-grid">
+          <article class="panel full">
+            <div class="panel-head">
+              <div>
+                <h4>Field Management</h4>
+                <p>Frontend demo of records stored in BST and AVL</p>
+              </div>
+              <button class="primary-btn small" id="toggleAddField">+ Add Field</button>
+            </div>
+
+            <div class="add-form hidden" id="addFieldForm">
+              <input id="newId" type="number" placeholder="Field ID">
+              <input id="newName" placeholder="Field Name">
+              <select id="newCrop">
+                <option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option>
+              </select>
+              <input id="newMoisture" type="number" placeholder="Moisture %">
+              <button class="primary-btn small" id="addFieldBtn">Save Field</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Crop</th><th>Moisture</th><th>Temperature</th><th>Health</th></tr>
+                </thead>
+                <tbody id="fieldTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="trees">
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><div><h4>BST Performance</h4><p>Unbalanced insertion order</p></div><span class="metric-tag amber">Height 15</span></div>
+            <div class="tree-visual skewed">
+              <span>101</span><span>102</span><span>103</span><span>104</span><span>...</span><span>115</span>
+            </div>
+            <div class="bar-row"><span>Height</span><div class="bar"><i style="width:100%"></i></div><b>15</b></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h4>AVL Performance</h4><p>Self-balancing rotations</p></div><span class="metric-tag green">Height 4</span></div>
+            <div class="balanced-tree">
+              <div class="level"><span>108</span></div>
+              <div class="level two"><span>104</span><span>112</span></div>
+              <div class="level four"><span>102</span><span>106</span><span>110</span><span>114</span></div>
+            </div>
+            <div class="bar-row"><span>Height</span><div class="bar"><i style="width:27%"></i></div><b>4</b></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head"><div><h4>Search Comparison Demo</h4><p>Compare search paths and number of comparisons</p></div></div>
+          <div class="search-demo">
+            <input id="treeSearchId" type="number" value="115" min="101" max="115">
+            <button class="primary-btn small" id="runTreeSearch">Compare Search</button>
+          </div>
+          <div class="comparison-results">
+            <div><span>BST Search Path</span><strong id="bstPath">101 → 102 → ... → 115</strong><small id="bstComparisons">15 comparisons</small></div>
+            <div><span>AVL Search Path</span><strong id="avlPath">108 → 112 → 114 → 115</strong><small id="avlComparisons">4 comparisons</small></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" id="disease">
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><div><h4>Disease Knowledge Base</h4><p>Hash Table with separate chaining</p></div></div>
+            <div class="search-demo">
+              <input id="symptomInput" placeholder="Try: yellowing, wilting, brownspots">
+              <button class="primary-btn small" id="diseaseSearchBtn">Search</button>
+            </div>
+            <div class="result-card" id="diseaseResult">
+              <span>Symptom lookup result</span>
+              <strong>Enter a symptom key above.</strong>
+              <p>The hash function sums character codes and maps the key to a bucket.</p>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h4>Hash Buckets</h4><p>Example bucket distribution</p></div></div>
+            <div class="hash-buckets" id="hashBuckets"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="alerts">
+        <article class="panel">
+          <div class="panel-head">
+            <div><h4>Priority Alert Center</h4><p>Max Heap keeps the highest priority at the root</p></div>
+            <span class="metric-tag red">Root = Highest Priority</span>
+          </div>
+          <div class="heap-layout">
+            <div class="heap-tree">
+              <div class="heap-node root-node" id="heapRoot">P10 · Field 108</div>
+              <div class="heap-children">
+                <div class="heap-node">P9 · Field 115</div>
+                <div class="heap-node">P7 · Field 110</div>
+              </div>
+            </div>
+            <div class="alert-list" id="alertList"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" id="irrigation">
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><div><h4>Circular Irrigation</h4><p>FIFO processing with modulo wrap-around</p></div></div>
+            <div class="search-demo">
+              <input id="queueFieldId" type="number" placeholder="Field ID">
+              <input id="queueMinutes" type="number" placeholder="Minutes">
+              <button class="primary-btn small" id="enqueueBtn">Enqueue</button>
+            </div>
+            <div class="queue-visual" id="queueVisual">
+              <div class="empty-state">Queue is empty</div>
+            </div>
+            <div class="queue-actions">
+              <button class="secondary-btn" id="dequeueBtn">Process Front</button>
+              <span id="queueSummary">0 requests · 0 min</span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h4>Queue Rules</h4><p>Simple DS logic used in C++ core</p></div></div>
+            <div class="rule-list">
+              <div><b>Enqueue</b><span>rear = (rear + 1) % MAX_QUEUE</span></div>
+              <div><b>Dequeue</b><span>front = (front + 1) % MAX_QUEUE</span></div>
+              <div><b>Order</b><span>First In, First Out</span></div>
+              <div><b>Complexity</b><span>O(1)</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="network">
+        <div class="two-col network-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h4>Farm Water Routes</h4><p>Graph represented through field connections</p></div></div>
+            <div class="network-canvas">
+              <svg viewBox="0 0 700 420" role="img" aria-label="Farm water network graph">
+                <g class="edges">
+                  <line x1="350" y1="60" x2="210" y2="150"/>
+                  <line x1="210" y1="150" x2="110" y2="245"/>
+                  <line x1="210" y1="150" x2="310" y2="245"/>
+                  <line x1="110" y1="245" x2="90" y2="340"/>
+                  <line x1="310" y1="245" x2="270" y2="340"/>
+                  <line x1="350" y1="60" x2="490" y2="150"/>
+                  <line x1="490" y1="150" x2="410" y2="245"/>
+                  <line x1="490" y1="150" x2="590" y2="245"/>
+                  <line x1="410" y1="245" x2="450" y2="340"/>
+                  <line x1="590" y1="245" x2="610" y2="340"/>
+                </g>
+                <g class="nodes">
+                  <circle cx="350" cy="60" r="42" class="reservoir-node"/><text x="350" y="65">R</text>
+                  <circle cx="210" cy="150" r="34"/><text x="210" y="155">101</text>
+                  <circle cx="490" cy="150" r="34"/><text x="490" y="155">102</text>
+                  <circle cx="110" cy="245" r="34"/><text x="110" y="250">103</text>
+                  <circle cx="310" cy="245" r="34"/><text x="310" y="250">104</text>
+                  <circle cx="410" cy="245" r="34"/><text x="410" y="250">105</text>
+                  <circle cx="590" cy="245" r="34"/><text x="590" y="250">106</text>
+                  <circle cx="90" cy="340" r="34"/><text x="90" y="345">107</text>
+                  <circle cx="270" cy="340" r="34"/><text x="270" y="345">108</text>
+                  <circle cx="450" cy="340" r="34"/><text x="450" y="345">109</text>
+                  <circle cx="610" cy="340" r="34"/><text x="610" y="345">110</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h4>BFS Route Finder</h4><p>Shortest route by number of hops</p></div></div>
+            <label class="field-label">Destination Field</label>
+            <select id="routeDestination">
+              <option value="108">Field 108 - HillField</option>
+              <option value="105">Field 105 - CanalField</option>
+              <option value="110">Field 110 - DeltaField</option>
+            </select>
+            <button class="primary-btn full-btn" id="routeBtn">Find Route from Reservoir</button>
+            <div class="route-result" id="routeResult">
+              <span>Route</span>
+              <strong>Reservoir → 101 → 103 → 108</strong>
+              <p>3 hops using BFS parent reconstruction.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="advisory">
+        <div class="three-col">
+          <article class="panel advisory-card">
+            <span class="card-kicker">CROP</span>
+            <h4>Crop Recommendation</h4>
+            <input id="rainInput" type="number" value="80" placeholder="Rainfall mm">
+            <input id="tempInput" type="number" value="28" placeholder="Temperature °C">
+            <button class="primary-btn small" id="cropBtn">Recommend</button>
+            <div class="mini-result" id="cropResult">Suggested: Wheat / Maize</div>
+          </article>
+
+          <article class="panel advisory-card">
+            <span class="card-kicker">FERTILIZER</span>
+            <h4>NPK Guidance</h4>
+            <input id="nInput" type="number" value="30" placeholder="Nitrogen">
+            <input id="pInput" type="number" value="18" placeholder="Phosphorus">
+            <input id="kInput" type="number" value="25" placeholder="Potassium">
+            <button class="primary-btn small" id="fertBtn">Analyze</button>
+            <div class="mini-result" id="fertResult">N and P appear low.</div>
+          </article>
+
+          <article class="panel advisory-card">
+            <span class="card-kicker">YIELD</span>
+            <h4>Yield Estimate</h4>
+            <select id="yieldCrop"><option>Wheat</option><option>Rice</option><option>Cotton</option><option>Maize</option></select>
+            <input id="areaInput" type="number" value="5" placeholder="Area acres">
+            <button class="primary-btn small" id="yieldBtn">Estimate</button>
+            <div class="mini-result" id="yieldResult">Estimated: 6.0 tons</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="integrated">
+        <article class="panel">
+          <div class="panel-head"><div><h4>Integrated Smart Analysis</h4><p>Demonstrates all six Data Structures in one workflow</p></div></div>
+          <div class="integrated-controls">
+            <select id="analysisField">
+              <option value="108">108 · HillField</option>
+              <option value="105">105 · CanalField</option>
+              <option value="110">110 · DeltaField</option>
+            </select>
+            <select id="analysisSymptom">
+              <option value="wilting">wilting</option>
+              <option value="yellowing">yellowing</option>
+              <option value="brownspots">brownspots</option>
+              <option value="none">none</option>
+            </select>
+            <button class="primary-btn" id="analysisBtn">Run Complete Analysis</button>
+          </div>
+
+          <div class="flow">
+            <div class="flow-step" data-step="1"><span>1</span><b>BST</b><small>Field Search</small></div>
+            <i>→</i>
+            <div class="flow-step" data-step="2"><span>2</span><b>AVL</b><small>Balanced Search</small></div>
+            <i>→</i>
+            <div class="flow-step" data-step="3"><span>3</span><b>HASH</b><small>Disease Lookup</small></div>
+            <i>→</i>
+            <div class="flow-step" data-step="4"><span>4</span><b>HEAP</b><small>Create Alert</small></div>
+            <i>→</i>
+            <div class="flow-step" data-step="5"><span>5</span><b>QUEUE</b><small>Irrigation</small></div>
+            <i>→</i>
+            <div class="flow-step" data-step="6"><span>6</span><b>BFS</b><small>Water Route</small></div>
+          </div>
+
+          <div class="analysis-log" id="analysisLog">
+            <p>Choose a field and run the integrated analysis.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

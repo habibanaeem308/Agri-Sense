@@ -189,9 +189,9 @@ document.getElementById("dequeueBtn").addEventListener("click",()=>{
 });
 
 const routes={
-  108:{path:"Reservoir â†’ 101 â†’ 103 â†’ 108",hops:3},
-  105:{path:"Reservoir â†’ 101 â†’ 102 â†’ 105",hops:3},
-  110:{path:"Reservoir â†’ 101 â†’ 103 â†’ 106 â†’ 110",hops:4}
+  108:{path:"Reservoir  -> 101  -> 103  -> 108",hops:3},
+  105:{path:"Reservoir  -> 101  -> 102  -> 105",hops:3},
+  110:{path:"Reservoir -> 101   -> 103  ->  106 ->110",hops:4}
 };
 document.getElementById("routeBtn").addEventListener("click",()=>{
   const id=document.getElementById("routeDestination").value;

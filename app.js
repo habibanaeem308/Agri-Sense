@@ -85,7 +85,7 @@ function renderFields(){
       <td>${f.name}</td>
       <td>${f.crop}</td>
       <td>${f.moisture}%</td>
-      <td>${f.temp} Â°C</td>
+      <td>${f.temp} &deg;C</td>
       <td><span class="health-pill ${f.health}">${f.health}</span></td>
     </tr>`).join("");
   document.getElementById("fieldCount").textContent=fields.length;
@@ -154,8 +154,8 @@ function renderAlerts(){
   document.getElementById("alertCount").textContent=alerts.length;
   document.getElementById("alertList").innerHTML=alerts
     .sort((a,b)=>b.priority-a.priority)
-    .map((a,i)=>`<div class="alert-item"><span class="priority">P${a.priority}</span><strong>Field ${a.field} Â· ${a.message}</strong><span>${i===0?"ROOT":"Heap"}</span></div>`).join("");
-  document.getElementById("heapRoot").textContent=`P${alerts[0].priority} Â· Field ${alerts[0].field}`;
+    .map((a,i)=>`<div class="alert-item"><span class="priority">P${a.priority}</span><strong>Field ${a.field} - ${a.message}</strong><span>${i===0?"ROOT":"Heap"}</span></div>`).join("");
+ document.getElementById("heapRoot").textContent=`P${alerts[0].priority} - Field ${alerts[0].field}`;
 }
 renderAlerts();
 
@@ -165,10 +165,10 @@ function renderQueue(){
     visual.innerHTML=`<div class="empty-state">Queue is empty</div>`;
   } else {
     visual.innerHTML=irrigationQueue.map((q,i)=>`
-      <div class="queue-box"><b>${i===0?"FRONT Â· ":""}Field ${q.field}</b><span>${q.minutes} minutes</span></div>`).join("");
+      <div class="queue-box"><b>${i===0?"FRONT - ":""}Field ${q.field}</b><span>${q.minutes} minutes</span></div>`).join("");
   }
   const total=irrigationQueue.reduce((s,q)=>s+q.minutes,0);
-  document.getElementById("queueSummary").textContent=`${irrigationQueue.length} requests Â· ${total} min`;
+  document.getElementById("queueSummary").textContent=`${irrigationQueue.length} requests - ${total} min`;
 }
 renderQueue();
 
@@ -252,7 +252,7 @@ document.getElementById("analysisBtn").addEventListener("click",async()=>{
     steps[i].classList.add("done");
   }
   const final=document.createElement("p");
-  final.textContent=`Analysis complete Â· BST height 15 vs AVL height 4`;
+  final.textContent=`Analysis complete - BST height 15 vs AVL height 4`;
   log.appendChild(final);
   showToast("Integrated DS workflow completed");
 });

@@ -122,9 +122,9 @@ document.getElementById("runTreeSearch").addEventListener("click",()=>{
     113:[108,112,114,113],114:[108,112,114],115:[108,112,114,115]
   };
   const avl=avlPaths[id]||[108];
-  document.getElementById("bstPath").textContent=bst.join(" â†’ ");
+  document.getElementById("bstPath").textContent=bst.join(" -> ");
   document.getElementById("bstComparisons").textContent=`${bst.length} comparisons`;
-  document.getElementById("avlPath").textContent=avl.join(" â†’ ");
+  document.getElementById("avlPath").textContent=avl.join(" -> ");
   document.getElementById("avlComparisons").textContent=`${avl.length} comparisons`;
 });
 
@@ -134,7 +134,7 @@ function renderBuckets(){
   document.getElementById("hashBuckets").innerHTML=buckets.map((arr,i)=>`
     <div class="bucket">
       <span>Bucket ${i}</span>
-      <div class="chain">${arr.length?arr.map(x=>`<i>${x}</i>`).join("<b>â†’</b>"):"<i>EMPTY</i>"}</div>
+      <div class="chain">${arr.length?arr.map(x=>`<i>${x}</i>`).join("<b> -> </b>"):"<i>EMPTY</i>"}</div>
     </div>`).join("");
 }
 renderBuckets();
